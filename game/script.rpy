@@ -23,15 +23,15 @@ label start:
     show text "Sunlight..." with dissolve
     pause 1.0
     show text "It's hard to imagine that the Earth's surface used to be basked in it. At least, that's what they tell us in the history books." with dissolve
-    pause 1.5
+    pause 3.0
     show text "I wonder what it feels like to feel the full strength of the sun on my face..." with dissolve
-    pause 1.5
+    pause 2.5
     show text "...to worry about the damage its rays could do..." with dissolve
-    pause 1.5
+    pause 2.5
     show text "...to feel its warmth on my back..." with dissolve
-    pause 1.5
+    pause 2.5
     show text "...to stand in its captivating glow." 
-    pause 1.5
+    pause 2.0
 
 
     scene bg room
@@ -155,21 +155,6 @@ label AllistarIntro:
     mr "You as well."
 
     # then i gotta figure out how to make "conversation mode..."
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
