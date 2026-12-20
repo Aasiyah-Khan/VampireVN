@@ -152,6 +152,10 @@ define config.save_directory = "TBD-1797395181"
 
 define config.window_icon = "gui/window_icon.png"
 
+## just making you you can't scroll back
+define config.rollback_enabled = False
+
+
 
 ## Build configuration #########################################################
 ##

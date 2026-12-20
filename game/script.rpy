@@ -9,6 +9,14 @@ define mr = Character("Mr. Lewis")
 define y = Character("Me")
 define q = Character("???")
 
+# define some images
+image EnzoTest = "EnzoTest.png"
+
+
+# for how many times we tapped a dude
+default tapCount = 0
+# for interaction
+default interactMode = False
 
 # The game starts here.
 
@@ -154,12 +162,83 @@ label AllistarIntro:
 
     mr "You as well."
 
+    "Mr. Lewis leaves the shop, once again leaving Enzo and me alone in the store."
+    "We had grown accustomed to the mostly slow days, spending the hours making conversation and rearranging the plants."
+
+    y "Should I go bother Enzo...?"
+
     # then i gotta figure out how to make "conversation mode..."
 
+    jump EnzoConvo1
+
+    label EnzoConvo1:
+        $interactMode = True
+        # reset the tapcount js in case we had an earlier convo
+        $tapCount = 0;
+        # my endless convo loop of doom
+        while interactMode == True:
+            # Show screen and wait for the player to click my boiiii
+            call screen EnzoInteract1
+
+            # or they don't have to #theirloss
+            if _return == "leave":
+                $ interactMode = False
+                jump BloodMoonCont
+
+            # if the player clicks him
+            elif _return == "talk":
+                # id show his convo sprite as usual
+                # show  insertName at center with dissolve
+
+                # then we have all the convo stuff depending on how many times we clicked him
+                # need a default fallback one so we know we have no more interactions
+                # maybe a surprise one hidden in too if ur for sm reasonn obessed with clicking him
+
+                # Trigger different dialogue based on the click count
+                if tapCount == 0:
+                    y "Do you think he gets those flowers for a special woman?"
+
+                    # where enzo would look disgusted
+                    e "Hell no!"
+
+                    y "Why not?"
+
+                    e "Just a feeling."
+                    e "Trust me on this one."
+
+                    y "Okay...?"
+
+                elif tapCount == 1:
+                    y "You're looking tired again."
+
+                    e "*Yawns* Is that so?"
+                    e "It's fine. I had my daily dose of caffeine a couple of minutes ago."
+
+                    y "You can't just replace your sleep with caffeine!"
+
+                    e "Says who?"
+
+                    y "You're impossible!"
+
+                # if you tap him any more times this should just keep happening
+                elif tapCount >= 2:
+                    e "Yo, stop talking to me fool."
+
+                # Increase tapCount so next time u touch him (ayo pause) a different dialogue appears
+                $ tapCount += 1
+
+                # Hide the  sprite before going back
+                #hide  with dissolve
 
 
 
 
+
+
+
+    label BloodMoonCont:
+        "Let's continue the story shall we?"
+        "Where were we?"
 
     # This ends the game.
 
