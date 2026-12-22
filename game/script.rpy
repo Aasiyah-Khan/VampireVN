@@ -1,26 +1,6 @@
-﻿# The script of the game goes in this file.
-
-# Declare characters used by this game. The color argument colorizes the
-# name of the character.
-
-define e = Character("Enzo")
-define a = Character("Allistar")
-define mr = Character("Mr. Lewis")
-define y = Character("Me")
-define q = Character("???")
-
-# define some images
-image EnzoTest = "EnzoTest.png"
-
-
-# for how many times we tapped a dude
-default tapCount = 0
-# for interaction
-default interactMode = False
-
-# The game starts here.
-
+﻿# The game starts here.
 label start:
+
 
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
@@ -28,19 +8,23 @@ label start:
 
     scene black
 
-    show text "Sunlight..." with dissolve
-    pause 1.0
-    show text "It's hard to imagine that the Earth's surface used to be basked in it. At least, that's what they tell us in the history books." with dissolve
-    pause 3.0
-    show text "I wonder what it feels like to feel the full strength of the sun on my face..." with dissolve
-    pause 2.5
-    show text "...to worry about the damage its rays could do..." with dissolve
-    pause 2.5
-    show text "...to feel its warmth on my back..." with dissolve
-    pause 2.5
-    show text "...to stand in its captivating glow." 
-    pause 2.0
+    window hide
 
+    # little chapter thingy
+
+    show text "Act 1" with dissolve
+    pause 2.0
+    show text "Blood Moon" with dissolve
+    pause 2.0
+    hide text
+
+    centered "Sunlight..."
+    centered "It's hard to imagine that the Earth's surface used to be basked in it. At least, that's what they tell us in the history books." 
+    centered "I wonder what it feels like to feel the full strength of the sun on my face..." with dissolve
+    centered "...to worry about the damage its rays could do..." 
+    centered "...to feel its warmth on my back..." with dissolve
+    centered  "...to stand in its captivating glow." 
+    window show
 
     scene bg room
 
@@ -69,9 +53,10 @@ label start:
     # just a quick test line to make sure it's even stored
     # chat i barely know python omg
 
-    "Ew, [playerName] is an ugly name..." 
+    ##"Ew, [playerName] is an ugly name..." 
 
     "Enzo places a hand on my head, ruffling my hair."
+
     e "I'll stop calling you Sprout when you start growing taller."
 
     y "Wild coming from someone who's barely taller than me."
@@ -219,10 +204,21 @@ label AllistarIntro:
                     e "Says who?"
 
                     y "You're impossible!"
+                
+                elif tapCount == 2:
+                    y "Any plans for after work today?"
+
+                    e "Why? You wanna hang out with me?"
+
+                    y "No thanks."
+                    
+                    e "C'mon, it'd be a good time."
+
+                    y "Not after last time."
 
                 # if you tap him any more times this should just keep happening
-                elif tapCount >= 2:
-                    e "Yo, stop talking to me fool."
+                elif tapCount >= 3:
+                    e "Don't you have some plants to water?"
 
                 # Increase tapCount so next time u touch him (ayo pause) a different dialogue appears
                 $ tapCount += 1
@@ -237,9 +233,19 @@ label AllistarIntro:
 
 
     label BloodMoonCont:
-        "Let's continue the story shall we?"
-        "Where were we?"
-
+        "The sun has already set by the time I finish my shift."
+        "Cold air bites at my cheeks—summer has not yet arrived, not that the temperature down here changes much anyway."
+        "Enzo left work early, complaining of a headache, leaving me to close alone."
+        "It wasn't anything hard, just quiet."
+        "There's something about working alone, with no customers that drives a person slowly insane."
+        "I glance upward at the sky as I begin my descent to the lowest ring, navigating through the series of interconnected stairs, platforms, and elevated pathways."
+        "High above, the moon peeks through the gaps in seemingly infinite infrastructure a full and an ominous red. "
+        "{i}A Blood Moon{/i}"
+        "I shiver as I pass through the checkpoint separating the rings."
+        "The guards pay me no mind; they're only there to ensure no lower ring filth tries to escape without permission."
+        "Slightly underground, the air on the lowest ring always smells damp."
+        "I hurry through crowded streets of filth and decay, trying to stick to the brighter areas."
+        "Growing up on the lowest ring made me all too aware of the dangers that lurked in the shadows."
     # This ends the game.
 
     return

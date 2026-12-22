@@ -106,6 +106,14 @@ screen say(who, what):
     window:
         id "window"
 
+        # for my like intro screen stuff
+        if renpy.get_screen("introScreen"):
+            background None
+            xalign 0.5
+            yalign 0.5
+            xsize 1000      # Adjust max width before text wraps to a new line
+            ysize None      # Lets the box shrink to fit the text height
+
         if who is not None:
 
             window:
@@ -909,6 +917,11 @@ style slider_button_text:
 
 style slider_vbox:
     xsize 675
+
+## Intro Screen #####################################
+screen introScreen():
+    
+    add "#000000"
 
 
 ## History screen ##############################################################
