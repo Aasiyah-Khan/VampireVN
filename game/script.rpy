@@ -44,6 +44,7 @@ label start:
     q "You talking to plants again, Sprout?"
 
     "I turn around to find my seemingly-always sleep deprived coworker, watching me with a lopsided grin."
+    show enzo
 
     y "My name isn't Sprout, it's..."
 
