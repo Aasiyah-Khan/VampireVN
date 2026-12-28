@@ -15,6 +15,12 @@
 define config.name = _("TBD")
 
 
+## my chud laptop has a too big screen
+define config.physical_width = 1600
+define config.physical_height = 900
+
+
+
 ## Determines if the title given above is shown on the main menu screen. Set
 ## this to False to hide the title.
 
@@ -151,6 +157,10 @@ define config.save_directory = "TBD-1797395181"
 ## The icon displayed on the taskbar or dock.
 
 define config.window_icon = "gui/window_icon.png"
+
+## just making you you can't scroll back
+define config.rollback_enabled = False
+
 
 
 ## Build configuration #########################################################

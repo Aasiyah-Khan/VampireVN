@@ -75,6 +75,12 @@ style frame:
     padding gui.frame_borders.padding
     background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
 
+## for the interaction stuff
+style interacter:
+        # hover_sound "button_hover.wav"
+        # activate_sound "button_select.wav"
+        focus_mask True
+
 
 
 ################################################################################
@@ -99,6 +105,14 @@ screen say(who, what):
 
     window:
         id "window"
+
+        # for my like intro screen stuff
+        if renpy.get_screen("introScreen"):
+            background None
+            xalign 0.5
+            yalign 0.5
+            xsize 1000      # Adjust max width before text wraps to a new line
+            ysize None      # Lets the box shrink to fit the text height
 
         if who is not None:
 
@@ -275,6 +289,30 @@ style quick_button:
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+
+
+# this is where I have the interaction screen test
+screen EnzoInteract1():
+    # where the backround of the screen is added
+        #add "rooms/backdoor.png"
+
+    # the character which is esentially js a button
+        imagebutton:
+        # refer to style above
+            style "interacter"
+            # image
+            idle "EnzoTest"
+            if interactMode:
+                # so now you can talk to him
+                action Return("talk")
+            else:
+                sensitive False
+    
+    # if you dont wanna talk to him #leave
+        textbutton "Leave / Skip":
+            align (0.95, 0.95)              
+            action Return("leave")
+
 
 
 ################################################################################
@@ -879,6 +917,11 @@ style slider_button_text:
 
 style slider_vbox:
     xsize 675
+
+## Intro Screen #####################################
+screen introScreen():
+    
+    add "#000000"
 
 
 ## History screen ##############################################################

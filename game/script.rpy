@@ -1,18 +1,6 @@
-﻿# The script of the game goes in this file.
-
-# Declare characters used by this game. The color argument colorizes the
-# name of the character.
-
-define e = Character("Enzo")
-define a = Character("Allistar")
-define mr = Character("Mr. Lewis")
-define y = Character("Me")
-define q = Character("???")
-
-
-# The game starts here.
-
+﻿# The game starts here.
 label start:
+
 
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
@@ -20,19 +8,23 @@ label start:
 
     scene black
 
-    show text "Sunlight..." with dissolve
-    pause 1.0
-    show text "It's hard to imagine that the Earth's surface used to be basked in it. At least, that's what they tell us in the history books." with dissolve
-    pause 3.0
-    show text "I wonder what it feels like to feel the full strength of the sun on my face..." with dissolve
-    pause 2.5
-    show text "...to worry about the damage its rays could do..." with dissolve
-    pause 2.5
-    show text "...to feel its warmth on my back..." with dissolve
-    pause 2.5
-    show text "...to stand in its captivating glow." 
-    pause 2.0
+    window hide
 
+    # little chapter thingy
+
+    show text "Act 1" with dissolve
+    pause 2.0
+    show text "Blood Moon" with dissolve
+    pause 2.0
+    hide text
+
+    centered "Sunlight..."
+    centered "It's hard to imagine that the Earth's surface used to be basked in it. At least, that's what they tell us in the history books." 
+    centered "I wonder what it feels like to feel the full strength of the sun on my face..." with dissolve
+    centered "...to worry about the damage its rays could do..." 
+    centered "...to feel its warmth on my back..." with dissolve
+    centered  "...to stand in its captivating glow." 
+    window show
 
     scene bg room
 
@@ -61,9 +53,10 @@ label start:
     # just a quick test line to make sure it's even stored
     # chat i barely know python omg
 
-    "Ew, [playerName] is an ugly name..." 
+    ##"Ew, [playerName] is an ugly name..." 
 
     "Enzo places a hand on my head, ruffling my hair."
+
     e "I'll stop calling you Sprout when you start growing taller."
 
     y "Wild coming from someone who's barely taller than me."
@@ -154,7 +147,273 @@ label AllistarIntro:
 
     mr "You as well."
 
+    "Mr. Lewis leaves the shop, once again leaving Enzo and me alone in the store."
+    "We had grown accustomed to the mostly slow days, spending the hours making conversation and rearranging the plants."
+
+    y "Should I go bother Enzo...?"
+
     # then i gotta figure out how to make "conversation mode..."
+
+    jump EnzoConvo1
+
+    label EnzoConvo1:
+        $interactMode = True
+        # reset the tapcount js in case we had an earlier convo
+        $tapCount = 0;
+        # my endless convo loop of doom
+        while interactMode == True:
+            window hide
+            # Show screen and wait for the player to click my boiiii
+            call screen EnzoInteract1
+          
+
+            # or they don't have to #theirloss
+            if _return == "leave":
+                $ interactMode = False
+                jump BloodMoonCont
+
+            # if the player clicks him
+            elif _return == "talk":
+                window show
+                # id show his convo sprite as usual
+                # show  insertName at center with dissolve
+
+                # then we have all the convo stuff depending on how many times we clicked him
+                # need a default fallback one so we know we have no more interactions
+                # maybe a surprise one hidden in too if ur for sm reasonn obessed with clicking him
+
+                # Trigger different dialogue based on the click count
+                if tapCount == 0:
+                    y "Do you think he gets those flowers for a special woman?"
+
+                    # where enzo would look disgusted
+                    e "Hell no!"
+
+                    y "Why not?"
+
+                    e "Just a feeling."
+                    e "Trust me on this one."
+
+                    y "Okay...?"
+             
+
+                elif tapCount == 1:
+                    y "You're looking tired again."
+
+                    e "*Yawns* Is that so?"
+                    e "It's fine. I had my daily dose of caffeine a couple of minutes ago."
+
+                    y "You can't just replace your sleep with caffeine!"
+
+                    e "Says who?"
+
+                    y "You're impossible!"
+               
+                
+                elif tapCount == 2:
+                    y "Any plans for after work today?"
+
+                    e "Why? You wanna hang out with me?"
+
+                    y "No thanks."
+                    
+                    e "C'mon, it'd be a good time."
+
+                    y "Not after last time."
+               
+
+                # if you tap him any more times this should just keep happening
+                elif tapCount >= 3:
+                    e "Don't you have some plants to water?"
+                    
+
+                # Increase tapCount so next time u touch him (ayo pause) a different dialogue appears
+                $ tapCount += 1
+                # hide window
+
+                # Hide the  sprite before going back
+                #hide  with dissolve
+
+
+
+
+
+
+
+label BloodMoonCont:
+    "The sun has already set by the time I finish my shift."
+    "Cold air bites at my cheeks—summer has not yet arrived, not that the temperature down here changes much anyway."
+    "Enzo left work early, complaining of a headache, leaving me to close alone."
+    "It wasn't anything hard, just quiet."
+    "There's something about working alone, with no customers that drives a person slowly insane."
+    "I glance upward at the sky as I begin my descent to the lowest ring, navigating through the series of interconnected stairs, platforms, and elevated pathways."
+    "High above, the moon peeks through the gaps in seemingly infinite infrastructure a full and an ominous red. "
+    "{i}{color=#EE4B2B}A Blood Moon{/color}{/i}"
+    "I shiver as I pass through the checkpoint separating the rings."
+    "The guards pay me no mind; they're only there to ensure no lower ring filth tries to escape without permission."
+    "Slightly underground, the air on the lowest ring always smells damp."
+    "I hurry through crowded streets of filth and decay, trying to stick to the brighter areas."
+    "Growing up on the lowest ring made me all too aware of the dangers that lurked in the shadows."
+    "I stop in front of an alleyway, the only thing between me and home."
+    "Despite taking this path every day, my nerves are on edge."
+
+    menu:
+
+        "Step Into the Alleyway":
+            jump alleyStep
+
+        "Turn Back":
+            jump turnBack
+
+
+label alleyStep:
+    "Taking a deep breath to calm my nerves, I step into the alleyway."
+    scene black
+
+    # this is where the sound would play...
+    play sound "sounds/crashbodydrop.wav"
+
+    "I'm no more than two feet into the darkness when a sound makes me freeze in my tracks."
+
+   
+
+    menu:
+
+        "Who's there?":
+            jump whoThere
+
+        "Stay Silent":
+            jump silence
+
+label whoThere:
+    y "Who's there?"
+
+    "My voice sounds too loud in the silence following the crash."
+    "All I hear is the sound of my breathing and beating heart, both rapid and unsteady."
+    "I turn on the flashlight of my datapad, holding it in front of me like a weapon as I tiptoe through the alleyway."
+
+    jump hisEyes
+
+label silence:
+    "The silence following the crash is almost as deafening as my heartbeat in my ears."
+    "With shaking hands I turn on the flashlight of my datapad, wielding it in front of me like a sword."
+    "The light does little to break the thick darkness as I tiptoe forward, heart racing."
+
+    jump hisEyes
+
+label turnBack:
+    "The only way to get to my apartment is through this alleyway. But maybe... maybe I can convince a neighbor to let me in through their way."
+    "For some reason, the alleyway seems more dangerous than usual..."
+
+    # play the sound
+    play sound "sounds/crashbodydrop.wav"
+
+    "As I turn around, a loud sound stops me in my tracks."
+
+   
+
+    y "{i}*Whispers*{/i} Someone getting jumped...?"
+    y "{i}Something like that isn't unusual in these parts but...{/i}"
+    y "{i}What if it is a break-in?{/i}"
+    y "{i}What if it is my apartment?{/i}"
+    y "Mocchi!"
+
+    "The thought of my cat getting hurt throws me into a panic."
+    "I whip back around toward the alleyway."
+
+    # maybe have it so that you can click the alleyway but for now just jump...
+    jump alleyway
+
+label alleyway:
+    scene black
+    "The alleyway is enshrouded in darkness and thick with silence."
+    "With shaking hands, I turn on the flashlight on my datapad. The light does little to cut through the darkness."
+    "My pulse is almost deafening as I tiptoe forward."
+
+    jump hisEyes
+
+label hisEyes:
+    "Something {color=#EE4B2B}glints red{/color} in the corner of my eye, causing me to freeze."
+    "I swing the flashlight in that direction, holding back a scream."
+    "A figure is crouched over a man, teeth buried in his neck. He snaps back, red eyes in a wild frenzy as he regards me with a mix of shock and fear."
+
+    $ firstLetter = playerName[:1]
+    e "[firstLetter]-[playerName]?!"
+
+    "I can't stop staring at his teeth, or rather, his elongated fangs, dripping with blood."
+    "He stands, a slightly deranged look in his eyes as he attempts to wipe at the blood on his face, only smearing it."
+
+    menu:
+
+        "Scream":
+            jump scream
+
+        "Run Away":
+            jump runAway
+
+label scream:
+    y "Ah-"
+
+    "A shadow whizzes toward me at inhuman speed, an icy hand clapping over my mouth."
+
+    mr "Don't make a sound."
+
+    y "{i}Mr. Lewis???{/i}"
+
+    jump whatdoweDo
+
+label runAway:
+    "As I turn to run, a shadow blinks in front of me at an unnatural speed."   
+
+    mr "Where do you think you're going?"
+
+    y "{i}Mr. Lewis???{/i}"
+
+    "I open my mouth to scream, but he claps an icy hand over it."
+
+    mr "Let's not do that."
+
+    jump whatdoweDo
+
+label whatdoweDo:
+    mr "What do you want me to do with her?"
+
+    e "I...I don't know..."
+
+    mr "She knows too much."
+
+    e "This wasn't supposed to happen."
+
+    mr "Well it's happened. We can't have her telling others."
+
+    e "Yeah but she's..."
+
+    mr "A coworker, nothing else."
+    mr "You said that she's a lower ring dweller with no family, right?"
+    mr "That makes things easier; no one will notice her gone."
+
+    e "But the old lady-"
+
+    mr "Will be the easiest to convince."
+
+    "I blink back tears, watching as these two monsters discuss my life as if it's nothing more than the garbage that lined the streets of the lowest ring."
+    "My breathing grows erratic as I realize I'm going to end up like the man on the ground."
+    "Enzo studies me silently, his irises glow just as red as the blood moon."
+
+    e "Let her speak."
+
+    mr "But what if she screams?"
+
+    e "She won't."
+
+    "Mr. Lewis sighs as he steps away from me."
+    mr "Very Well."
+
+
+
+
+
+
 
 
 
