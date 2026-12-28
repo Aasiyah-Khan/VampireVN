@@ -114,6 +114,7 @@ label thinkSo:
     jump AllistarIntro
 
 label AllistarIntro:
+    hide enzo
     "The door bell jingles, cutting our conversation short. Enzo and I make our way to the front as a familiar face inspects some of the wilting flowers by the shop entrance."
 
     y "Mr. Lewis, welcome back!"
