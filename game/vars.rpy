@@ -8,8 +8,22 @@ define mr = Character("Mr. Lewis")
 define y = Character("Me")
 define q = Character("???")
 
+$enzoBetrayal = 0
+$allisterBetrayal = 0
+$cameronBetrayal = 0
+$maysonBetrayal = 0
+
+$enzoLove = 0
+$allisterLove = 0
+$cameronLove = 0
+$maysonLove = 0
+
 # define some images
 image EnzoTest = "EnzoTest.png"
+
+image flowershopbg:
+    "images/flowershopbg.png"
+    yoffset 100
 
 # to define images with emotions
 image enzo:

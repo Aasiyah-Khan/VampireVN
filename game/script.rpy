@@ -26,7 +26,7 @@ label start:
     centered  "...to stand in its captivating glow." 
     window show
 
-    scene flowershop1
+    scene flowershopbg
 
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
@@ -243,11 +243,13 @@ label AllistarIntro:
 
 
 label BloodMoonCont:
+    scene black
     "The sun has already set by the time I finish my shift."
     "Cold air bites at my cheeks—summer has not yet arrived, not that the temperature down here changes much anyway."
     "Enzo left work early, complaining of a headache, leaving me to close alone."
     "It wasn't anything hard, just quiet."
     "There's something about working alone, with no customers that drives a person slowly insane."
+    scene mooncitybg
     "I glance upward at the sky as I begin my descent to the lowest ring, navigating through the series of interconnected stairs, platforms, and elevated pathways."
     "High above, the moon peeks through the gaps in seemingly infinite infrastructure a full and an ominous red. "
     "{i}{color=#EE4B2B}A Blood Moon{/color}{/i}"
@@ -269,8 +271,8 @@ label BloodMoonCont:
 
 
 label alleyStep:
+    scene alleywaybg
     "Taking a deep breath to calm my nerves, I step into the alleyway."
-    scene black
 
     # this is where the sound would play...
     play sound "sounds/crashbodydrop.wav"
@@ -299,7 +301,7 @@ label whoThere:
 label silence:
     "The silence following the crash is almost as deafening as my heartbeat in my ears."
     "With shaking hands I turn on the flashlight of my datapad, wielding it in front of me like a sword."
-    "The light does little to break the thick darkness as I tiptoe forward, heart racing."
+    "The light does little to steady my nerves as I tiptoe forward, heart racing."
 
     jump hisEyes
 
@@ -327,9 +329,9 @@ label turnBack:
     jump alleyway
 
 label alleyway:
-    scene black
+    scene alleywaybg
     "The alleyway is enshrouded in darkness and thick with silence."
-    "With shaking hands, I turn on the flashlight on my datapad. The light does little to cut through the darkness."
+    "With shaking hands, I turn on the flashlight on my datapad. The light does little to calm my nerves"
     "My pulse is almost deafening as I tiptoe forward."
 
     jump hisEyes
@@ -409,7 +411,206 @@ label whatdoweDo:
     e "She won't."
 
     "Mr. Lewis sighs as he steps away from me."
+
     mr "Very Well."
+
+    "I clear my throat, dry with fear."
+
+    menu:
+        "What are you?":
+            jump whtru
+        
+        "Is he dead?":
+            jump isheded
+
+label whtru:
+    y "What are you?"
+
+    mr "Isn't it obvious?"
+    mt "We're vampires."
+    
+    "I laugh, cringing as it seems to reverberate through the alleyway."
+    y "Vampires aren't real."
+
+    mr "Do I look like the type to be making up fairytales?"
+
+    y "No but..."
+
+    mr "{i}*Sighs*{/i} Vampires are very real. not anything like the silly stories you humans spin."
+
+    e "..."
+
+    y "..."
+    y "{i)Vampires can't be real...they just can't...but..."
+    y "So you just jump people in alleyways and drink all their blood for a living?"
+    y "Is that man even alive?"
+
+    e "..."
+    
+    mr "Relax, he's fine."
+    mr "He won't even remember what happened when he wakes up."
+
+    e "This isn't what we do for a living. I swear."
+    
+    mr "There's no need to explain yourself to a human of all things."
+
+    jump bloodlust
+
+label isheded:
+    y "Is he dead?"
+
+    #Enzo looks confused for a second. 
+    e "Who...? Oh... the man..."
+
+    mr "He is obviously not dead."
+    mr "He'll wake up soon. Won't even remember a thing."
+
+    y "What'd you do to him?"
+
+    e "..."
+
+    mr "{i}*Sighs*{/i}"
+    mr "We drank his blood."
+
+    y "{i}*Scoffs*{/i} What? Are you vampires?"
+
+    mr "Yes. Though your puny brain might find that hard to believe."
+
+
+    y "This is ridiculous!"
+    y "So you guys just what, jump random people in alleyways to take their blood for a living?"
+
+    e "No!"
+    e "This is... it's different tonight."
+
+    jump bloodlust
+
+label bloodlust:
+    y "What do you mean?"
+
+    mr "Be careful what you tell her."
+
+    e "The blood moon... it increases our blood lust."
+
+    y "Blood lust?"
+
+    mr "{i}*Sighs*{/i} Our thirst for blood."
+
+    e "On the night of the blood moon we're especially hungry for fresh blood... It's hard to control ourselves..."
+    
+    y "This is all too much to process."
+
+    mr "I told you there's no point in involving a human in our affairs."
+
+    e "But she's different, I can tell."
+    e "She'll keep our secret."
+    e "It's not like she knows many people anyway."
+
+    y "{i}Wow, so that's how they see me.{/i}"
+    y "{i}But if their assumptions are what will keep me alive, I don't intend on correcting them.{/i}"
+
+    "It finally dawns on me..."
+
+    y "Wait, so you guys know each other?"
+
+    mr "Isn't it obvious?"
+
+    menu:
+        "Ask about:"
+
+        "Their Friendship":
+            y "So what? Are you guys like friends?"
+
+            e "Yup."
+
+            mr "Absolutely not!"
+            mr "I would never willingly befriend this idiot."
+
+            e "I'm actually his boss."
+            e "As much as he hates to admit it."
+
+            y "Boss of what?"
+
+            e "Of—"
+
+            mr "Perhaps for another time."
+            mr "I'm sure our dear florist has heard enough secrets for the night."
+            jump whyuhere
+
+        "The Flowers":
+            y "So those flowers {i}weren't{/i} for a special someone..."
+
+            mr "What?!"
+
+            y "Nevermind!"
+            jump whyuhere
+
+label whyuhere:
+    mr "I've actually been wondering, Miss Florist."
+    mr "Why exactly are you in this alleyway?"
+
+    "I freeze at his question."
+    "It would probably be best to be honest in a situation like this. "
+    "I don't know what sort of powers the vampires are hiding from me."
+
+    y "Well, I..."
+
+    menu:
+        "Live Here":
+            y "I live at the end of this alleyway."
+            y "The entrance to my apartment is here."
+
+            jump whyhere
+
+
+        "Heard a Sound":
+            y "I heard a crashing sound..."
+
+            e "Oops!"
+
+            mr "Way to be subtle."
+            mr "But tell me this..."
+            mr "Why would you knowingly walk towards a loud suspicious sound?"
+            mr "Surely you can't be that stupid to put your life on the line out of mere curiosity."
+
+            y "{i}Damn, he really does see through everything.{/i}"
+            y "I live here; at the end of this alleyway is the entrance to my apartment"
+            y "I was scared that there was a break-in."
+
+            jump whyhere
+
+label whyhere:
+    mr "Here?"
+    mr "Surely that isn't safe."
+
+    y "{i}How strange that he suddenly cares about my safety.{/i}"
+    y "It's how I've always lived."
+    y "Usually nothing happens down here."
+    
+    "I give a pointed look at the body behind them."
+
+    e "So we just happened to choose the wrong alleyway by chance?"
+
+    y "Crazy right?"
+
+    e "I call it fate."
+    e "Maybe we're meant to be."
+
+    mr "Ignore him."
+    mr  "He's obviously not right in the head due to the blood moon."
+    mr "You should go home now."
+
+
+
+            
+
+
+
+
+
+
+
+
 
 
 
