@@ -26,7 +26,7 @@ label start:
     centered  "...to stand in its captivating glow." 
     window show
 
-    scene bg room
+    scene flowershop1
 
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
